@@ -40,24 +40,21 @@ def uji_massal_folder(path_folder):
         except Exception:
             print(f"{nama_file[:28]:<30} | ERROR BACA GAMBAR")
             continue
-
-        # Proses transformasi
+            
         inputs = processor(images=gambar_asli, return_tensors="pt")
         
-        # Proses Inferensi (Menebak)
         with torch.no_grad():
             outputs = model(**inputs)
             logits = outputs.logits
             
-        # Kalkulasi probabilitas
+
         probabilitas = F.softmax(logits, dim=1)
         id_prediksi = logits.argmax(-1).item()
         persentase_yakin = probabilitas[0][id_prediksi].item() * 100
-        #label_hasil = model.config.id2label[str(id_prediksi)]
+    
         
-        # Mengambil label dengan penanganan tipe data ganda (Int dan String)
+      
         label_hasil = model.config.id2label.get(id_prediksi, model.config.id2label.get(str(id_prediksi), "TIDAK DIKENAL"))
-        # Cetak hasil sebaris agar rapi seperti tabel
         print(f"{nama_file[:28]:<30} | {label_hasil[:10].upper():<12} | {persentase_yakin:.2f}%")
 
     print("-" * 60)
@@ -65,7 +62,7 @@ def uji_massal_folder(path_folder):
 
 # --- CARA PENGGUNAAN ---
 if __name__ == '__main__':
-    # 1. Buat folder baru bernama 'gambar_uji' di dalam proyek Bos.
+    # 1. Buat folder baru bernama 'gambar_uji' di dalam proyek.
     # 2. Masukkan puluhan gambar tes ke dalam folder tersebut.
     # 3. Jalankan script ini.
     nama_folder_target = "gambar_uji" 
@@ -73,4 +70,4 @@ if __name__ == '__main__':
     if os.path.exists(nama_folder_target):
         uji_massal_folder(nama_folder_target)
     else:
-        print(f"BOS! Folder '{nama_folder_target}' belum dibuat. Bikin dulu foldernya dan isi gambar!")
+        print(f"Folder '{nama_folder_target}' belum dibuat. Bikin dulu foldernya dan isi gambar!")
